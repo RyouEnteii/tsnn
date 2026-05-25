@@ -4,25 +4,41 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 
 export default function LoginPage() {
-  const [username, setUsername] = useState("")
+  // Thay đổi username thành email để khớp với API login của bạn
+  const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [error, setError] = useState("")
 
   const router = useRouter()
 
-  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setError("")
 
-    console.log({
-      username,
-      password,
-    })
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password })
+      })
 
-    router.push("/dashboard")
+      const data = await res.json()
+
+      if (res.ok) {
+        localStorage.setItem('user', JSON.stringify(data.user))
+        alert('Đăng nhập thành công!')
+        // Chuyển hướng người dùng tới Dashboard sau khi đăng nhập thành công
+        router.push("/dashboard")
+      } else {
+        setError(data.error)
+      }
+    } catch (err) {
+      setError('Đã xảy ra lỗi khi kết nối.')
+    }
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted p-4">
-
       <div className="w-full max-w-[900px] bg-card rounded-3xl shadow-xl overflow-hidden flex border">
 
         {/* LEFT */}
@@ -38,22 +54,22 @@ export default function LoginPage() {
 
         {/* RIGHT */}
         <div className="w-[60%] p-12 flex flex-col justify-center">
-
           <h1 className="text-4xl font-bold text-primary text-center mb-10">
             Student Management System
           </h1>
 
-          <form
-            onSubmit={handleLogin}
-            className="space-y-5"
-          >
+          <form onSubmit={handleLogin} className="space-y-5">
+            
+            {/* Hiển thị lỗi nếu đăng nhập thất bại */}
+            {error && <p className="text-red-500 text-sm text-center">{error}</p>}
 
             <input
-              type="text"
-              placeholder="Username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              className="w-full h-12 border rounded-full px-5 bg-input"
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full h-12 border rounded-full px-5 bg-input focus:outline-none focus:ring-2 focus:ring-primary"
+              required
             />
 
             <input
@@ -61,7 +77,8 @@ export default function LoginPage() {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full h-12 border rounded-full px-5 bg-input"
+              className="w-full h-12 border rounded-full px-5 bg-input focus:outline-none focus:ring-2 focus:ring-primary"
+              required
             />
 
             <div className="text-right">
@@ -75,7 +92,7 @@ export default function LoginPage() {
 
             <button
               type="submit"
-              className="w-full h-12 rounded-full bg-primary hover:opacity-90 text-white text-lg font-semibold"
+              className="w-full h-12 rounded-full bg-primary hover:opacity-90 text-white text-lg font-semibold transition-opacity"
             >
               Login
             </button>
