@@ -2,70 +2,84 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 
 export default function LoginPage() {
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
+
   const router = useRouter()
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+
+    console.log({
+      username,
+      password,
+    })
+
     router.push("/dashboard")
   }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted p-4">
-      <div className="w-full max-w-[800px] bg-card rounded-3xl shadow-xl overflow-hidden flex">
-        {/* Left side - Orange panel with logo */}
+
+      <div className="w-full max-w-[900px] bg-card rounded-3xl shadow-xl overflow-hidden flex border">
+
+        {/* LEFT */}
         <div className="w-[40%] bg-primary flex items-center justify-center p-8">
-          <div className="bg-primary-foreground/20 backdrop-blur-sm rounded-xl px-8 py-3">
-            <span className="text-primary-foreground text-xl font-medium">Logo</span>
+          <div className="bg-white/20 rounded-2xl p-6">
+            <img
+              src="/img/pic1.png"
+              alt="Logo"
+              className="w-52 h-52 object-contain"
+            />
           </div>
         </div>
 
-        {/* Right side - Login form */}
-        <div className="w-[60%] p-10 flex flex-col justify-center">
-          <h1 className="text-3xl font-bold text-primary mb-10 text-center italic">
-            XIN CHAO !
+        {/* RIGHT */}
+        <div className="w-[60%] p-12 flex flex-col justify-center">
+
+          <h1 className="text-4xl font-bold text-primary text-center mb-10">
+            Student Management System
           </h1>
 
-          <form onSubmit={handleLogin} className="space-y-5">
-            <div>
-              <Input
-                type="text"
-                placeholder="Username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                className="h-12 rounded-full bg-input border-primary/30 px-6 text-foreground placeholder:text-muted-foreground"
-              />
-            </div>
+          <form
+            onSubmit={handleLogin}
+            className="space-y-5"
+          >
 
-            <div>
-              <Input
-                type="password"
-                placeholder="Password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="h-12 rounded-full bg-input border-primary/30 px-6 text-foreground placeholder:text-muted-foreground"
-              />
-            </div>
+            <input
+              type="text"
+              placeholder="Username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              className="w-full h-12 border rounded-full px-5 bg-input"
+            />
+
+            <input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full h-12 border rounded-full px-5 bg-input"
+            />
 
             <div className="text-right">
-              <a href="#" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                {"quen mat khau?"}
+              <a
+                href="#"
+                className="text-sm text-muted-foreground hover:text-primary"
+              >
+                Quên mật khẩu?
               </a>
             </div>
 
-            <div className="pt-2">
-              <Button
-                type="submit"
-                className="w-full h-12 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-lg"
-              >
-                Login
-              </Button>
-            </div>
+            <button
+              type="submit"
+              className="w-full h-12 rounded-full bg-primary hover:opacity-90 text-white text-lg font-semibold"
+            >
+              Login
+            </button>
+
           </form>
         </div>
       </div>
